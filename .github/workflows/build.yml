@@ -1,4 +1,3 @@
-
 name: build
 
 on:
@@ -30,10 +29,16 @@ jobs:
         working-directory: project
         run: gradle build --stacktrace
 
+      - name: Показать, что собралось
+        run: |
+          echo "--- build/libs ---"
+          ls -la project/build/libs || true
+          echo "--- все jar ---"
+          find project -name "*.jar" -not -path "*/.gradle/*" | head -50
+
       - name: Загрузить .jar мода
         uses: actions/upload-artifact@v4
         with:
           name: seasons-mod
-          path: |
-            project/build/libs/*.jar
-            !project/build/libs/*-sources.jar
+          path: project/build/libs/
+          if-no-files-found: error
